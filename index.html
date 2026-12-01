@@ -1,1 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171412">
+<title>The Birthday Quest</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:wght@400;600;700&display=swap');
+:root{--ink:#171412;--wine:#641f2a;--gold:#d7b66d;--cream:#f3e7c9;--muted:#bcae91;--green:#334b3a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#171412;color:var(--cream);font-family:'Crimson Text',Georgia,serif;min-height:100vh}button{font:inherit;cursor:pointer}.hud{position:sticky;top:0;z-index:20;background:rgba(15,13,12,.94);border-bottom:1px solid rgba(215,182,109,.45);padding:12px clamp(12px,4vw,48px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center;backdrop-filter:blur(12px);font-family:'Cinzel',serif}.hud small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px}.hud strong{font-size:12px;letter-spacing:1px}.hud-center{text-align:center}.hud-right{text-align:right}.progress{height:4px;background:#42382b;margin-top:7px;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9c7137,#f2d88f);transition:width .7s}.screen{display:none;min-height:calc(100vh - 65px);padding:clamp(28px,6vw,70px) 18px;position:relative;overflow:hidden;align-items:center;justify-content:center}.screen.active{display:flex;animation:fade .65s ease}.landscape{background:radial-gradient(ellipse at 75% 25%,rgba(217,140,82,.28),transparent 28%),linear-gradient(160deg,transparent 30%,rgba(13,20,18,.55)),linear-gradient(180deg,#3b2c30 0%,#9b624b 40%,#343b32 70%,#151a18 100%)}.landscape:before,.landscape:after{content:"";position:absolute;inset:auto -5% 0;height:48%;background:linear-gradient(145deg,transparent 20%,#26332b 20.5% 50%,transparent 50.5%),linear-gradient(35deg,#1b2923 30%,transparent 30.5%);opacity:.72;pointer-events:none}.landscape:after{height:28%;background:linear-gradient(165deg,transparent 30%,#121a17 30.5%);opacity:.9}.garden{background:radial-gradient(ellipse at 50% 10%,rgba(181,91,75,.28),transparent 35%),linear-gradient(180deg,#25372e,#17201c 75%)}.temple{background:radial-gradient(ellipse at 50% 18%,rgba(215,182,109,.2),transparent 35%),linear-gradient(180deg,#332b2a,#1c211d 75%)}.content{position:relative;z-index:2;width:min(850px,100%);text-align:center}.eyebrow{font-family:'Cinzel',serif;color:var(--gold);letter-spacing:3px;font-size:11px;text-transform:uppercase}.title{font-family:'Cinzel',serif;font-weight:500;letter-spacing:2px;text-transform:uppercase;font-size:clamp(27px,5vw,52px);line-height:1.18;margin:14px 0}.subtitle{font-size:clamp(18px,2.6vw,23px);color:#e6d8bd;line-height:1.5;max-width:660px;margin:12px auto 26px}.seal{font-size:46px;margin-bottom:12px;filter:drop-shadow(0 0 16px #d7b66d66)}.panel{background:rgba(20,18,16,.76);border:1px solid rgba(215,182,109,.48);box-shadow:0 20px 60px #0005;padding:clamp(22px,4vw,38px);border-radius:4px;max-width:720px;margin:22px auto}.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#6d2730,#421820);color:#fff2d5;padding:13px 23px;letter-spacing:1.5px;text-transform:uppercase;font:12px 'Cinzel',serif;transition:.2s;min-height:46px}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px #0006,0 0 16px #d7b66d44}.btn.secondary{background:rgba(20,18,16,.72);border-color:#88754e}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.choices{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px auto;max-width:650px}.choice{background:#28221d;border:1px solid #92774c;color:var(--cream);padding:14px 18px;min-width:min(260px,100%);font-size:18px;transition:.2s}.choice:hover{background:#4b2a29;border-color:var(--gold)}.note{color:var(--muted);font-size:15px}.message{min-height:32px;color:#f0d18b;font-size:19px;margin:18px 0}.runaway-wrap{position:relative;min-height:105px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.runaway{position:relative;transition:left .22s,top .22s}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:25px 0}.treasure{background:rgba(14,16,14,.75);border:1px solid #877047;padding:22px 14px;color:var(--cream);min-height:130px;transition:.25s}.treasure:hover{transform:translateY(-4px);box-shadow:0 10px 28px #0006}.treasure .emoji{font-size:34px;display:block;margin-bottom:9px}.treasure.opened{border-color:#d7b66d;background:#3b3022}.treasure.opened:after{content:"✓ DISCOVERED";display:block;color:var(--gold);font:10px 'Cinzel';margin-top:9px}.counter{font:11px 'Cinzel';color:var(--gold);letter-spacing:2px}.modal{position:fixed;inset:0;background:#080706d9;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-card{max-width:560px;width:100%;background:#eee0bd;color:#34271e;padding:35px 28px;border:8px double #9e804b;box-shadow:0 20px 80px #0009;text-align:center;animation:rise .45s}.modal-card h3{font:18px 'Cinzel';letter-spacing:1px}.modal-card p{font-size:21px;line-height:1.5}.modal-card .btn{margin-top:10px}.archive-item{min-height:145px}.archive-item .emoji{font-size:32px}.mystery{background:linear-gradient(145deg,#5c4725,#2b241a);border:2px solid #e4c879;box-shadow:0 0 25px #d7b66d33}.mystery:hover{box-shadow:0 0 35px #e4c87966}.range-wrap{max-width:540px;margin:28px auto}.range-wrap input{width:100%;accent-color:#d7b66d}.target-area{position:relative;height:260px;max-width:620px;margin:25px auto;background:linear-gradient(180deg,#7c5547,#38443a 65%,#1a241e);border:1px solid #b08b51;overflow:hidden}.target{position:absolute;right:12%;top:35%;font-size:64px;filter:drop-shadow(0 0 16px #e3484d);transition:.3s}.arrow{position:absolute;left:10%;top:55%;font-size:30px;transform:rotate(-10deg);transition:all .65s cubic-bezier(.2,.7,.2,1);z-index:2}.arrow.hit{left:76%;top:42%;transform:rotate(-10deg) scale(1.1)}.target.hit{transform:scale(1.35);filter:drop-shadow(0 0 30px #ffb65e)}.letter{background:linear-gradient(135deg,#f0e2bd,#dfc99a);color:#3b2a20;padding:clamp(25px,6vw,55px);max-width:740px;margin:auto;text-align:left;border:10px double #a88a53;box-shadow:0 20px 70px #0007}.letter h2{text-align:center;font:22px 'Cinzel';letter-spacing:2px}.letter p{font-size:21px;line-height:1.65}.editable{outline:1px dashed #a88a53;padding:12px;min-height:130px}.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}.petal{position:absolute;top:-30px;color:#e9a6a0;opacity:.75;animation:fall linear infinite}.celebrate{font-size:60px;animation:pulse 1.6s infinite}.hidden{display:none!important}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes rise{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}@keyframes pulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 18px #e6c477)}}@keyframes fall{to{transform:translateY(110vh) rotate(500deg)}}
+@media(max-width:600px){.hud{grid-template-columns:1fr 1fr;padding:9px 12px}.hud-center{display:none}.hud strong{font-size:10px}.hud small{font-size:8px}.screen{min-height:calc(100vh - 52px)}.runaway-wrap{min-height:145px}.target-area{height:220px}}
 
+/* Japanese landscape and recurring samurai hero — drawn in CSS/SVG */
+.screen{isolation:isolate}
+.japan-scenery{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 78%,rgba(226,179,116,.12),transparent 34%),
+    linear-gradient(180deg,rgba(17,20,19,.05),rgba(10,15,13,.42))}
+.japan-scenery .sun{position:absolute;width:clamp(110px,18vw,210px);height:clamp(110px,18vw,210px);
+  border-radius:50%;right:17%;top:9%;background:radial-gradient(circle at 38% 35%,#f2c99b,#c87962 68%,#a34d49);
+  box-shadow:0 0 75px #d98d6a55;opacity:.82}
+.japan-scenery .mountain{position:absolute;bottom:18%;left:30%;width:43%;height:52%;
+  background:linear-gradient(145deg,#65706a 0%,#394b46 48%,#1b2b27 100%);
+  clip-path:polygon(0 100%,48% 0,100% 100%);opacity:.72}
+.japan-scenery .mountain:after{content:"";position:absolute;inset:0;
+  background:#e8d9bd;clip-path:polygon(35% 28%,48% 0,62% 29%,55% 23%,49% 34%,43% 25%)}
+.japan-scenery .ridge{position:absolute;bottom:0;width:120%;left:-10%;height:38%;
+  background:linear-gradient(160deg,#35483d,#14231e 72%);clip-path:polygon(0 68%,17% 35%,34% 62%,55% 18%,76% 58%,91% 30%,100% 56%,100% 100%,0 100%);opacity:.95}
+.japan-scenery .ridge.back{bottom:10%;height:35%;background:linear-gradient(160deg,#59635a,#293b33);
+  opacity:.58;transform:scaleX(-1)}
+.japan-scenery .pagoda{position:absolute;right:8%;bottom:15%;width:105px;height:130px;opacity:.58}
+.japan-scenery .pagoda:before{content:"";position:absolute;left:39px;bottom:0;width:27px;height:100px;background:#171d19}
+.japan-scenery .pagoda:after{content:"";position:absolute;left:0;top:18px;width:105px;height:18px;
+  background:#171d19;clip-path:polygon(0 75%,24% 40%,38% 0,62% 0,76% 40%,100% 75%,91% 100%,9% 100%)}
+.japan-scenery .pagoda i{position:absolute;left:10px;top:61px;width:85px;height:15px;background:#171d19;
+  clip-path:polygon(0 75%,25% 35%,40% 0,60% 0,75% 35%,100% 75%,92% 100%,8% 100%)}
+.samurai-hero{position:absolute;z-index:1;left:clamp(4px,5vw,58px);bottom:0;width:clamp(105px,16vw,190px);
+  opacity:.88;pointer-events:none;filter:drop-shadow(0 8px 18px #0008)}
+.samurai-hero svg{display:block;width:100%;height:auto;overflow:visible}
+.samurai-hero .cape{fill:#8d3038}.samurai-hero .armour{fill:#202521;stroke:#b79a68;stroke-width:2}
+.samurai-hero .gold{fill:#c8a96c}.samurai-hero .skin{fill:#c49a78}.samurai-hero .blade{stroke:#d8d6c8;stroke-width:4;stroke-linecap:round}
+.screen .content{z-index:3}
+@media(max-width:600px){
+ .samurai-hero{width:84px;left:0;opacity:.58}
+ .japan-scenery .pagoda{right:1%;transform:scale(.72);transform-origin:bottom right}
+ .japan-scenery .sun{right:8%;top:8%}
+}
+
+
+/* Custom generated illustrations */
+.screen{background-color:#171412;background-size:cover;background-position:center;background-repeat:no-repeat;}
+#opening{background-image:linear-gradient(90deg,rgba(13,15,14,.22),rgba(13,15,14,.48)),url('assets/opening-landscape.jpg')!important;}
+#m1{background-image:linear-gradient(90deg,rgba(13,15,14,.32),rgba(13,15,14,.62)),url('assets/opening-landscape.jpg')!important;}
+#m2{background-image:linear-gradient(90deg,rgba(13,15,14,.42),rgba(13,15,14,.70)),url('assets/garden-mission.jpg')!important;}
+#m3{background-image:linear-gradient(90deg,rgba(13,15,14,.35),rgba(13,15,14,.68)),url('assets/garden-mission.jpg')!important;}
+#m4{background-image:linear-gradient(90deg,rgba(13,15,14,.42),rgba(13,15,14,.70)),url('assets/garden-mission.jpg')!important;}
+#m5{background-image:linear-gradient(90deg,rgba(13,15,14,.25),rgba(13,15,14,.52)),url('assets/archery-range.jpg')!important;}
+#reward{background-image:linear-gradient(90deg,rgba(13,15,14,.28),rgba(13,15,14,.42)),url('assets/birthday-reward.jpg')!important;}
+#letter{background-image:linear-gradient(90deg,rgba(13,15,14,.32),rgba(13,15,14,.60)),url('assets/opening-landscape.jpg')!important;}
+.japan-scenery{display:none!important;}
+.samurai-hero{width:clamp(130px,20vw,235px);left:clamp(8px,3vw,42px);bottom:0;opacity:1;z-index:2;}
+.samurai-hero img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;object-position:bottom;filter:drop-shadow(0 12px 22px #0009);-webkit-mask-image:linear-gradient(to right,black 75%,transparent 100%);mask-image:linear-gradient(to right,black 75%,transparent 100%);}
+#opening .content{margin-left:auto;margin-right:5%;max-width:660px;}
+#letter .content{max-width:800px;}
+@media(max-width:600px){.samurai-hero{width:105px;left:-8px;opacity:.72}.samurai-hero img{max-height:42vh}#opening .content{margin:0 auto;} .screen{background-position:center;}}
+
+</style>
+</head>
+<body>
+<header class="hud" id="hud">
+ <div><small>PLAYER 01</small><strong>THE BIRTHDAY HERO</strong></div>
+ <div class="hud-center"><small>THE BIRTHDAY QUEST</small><div class="progress"><span id="bar"></span></div></div>
+ <div class="hud-right"><small id="mission-label">MISSION: 01 / 05</small><strong id="status">QUEST STATUS: ACTIVE</strong></div>
+</header>
+<div class="petals" id="petals"></div>
+
+<section class="screen active landscape" id="opening"><div class="content">
+ <div class="seal">⛩</div><div class="eyebrow">A new legend begins</div><h1 class="title">An Adventure Awaits...</h1>
+ <p class="subtitle">Every hero has a story. Today, this one is about you.</p><div class="eyebrow">THE BIRTHDAY QUEST</div><br><button class="btn" onclick="go('m1')">Begin your journey</button>
+</div></section>
+
+<section class="screen landscape" id="m1"><div class="content"><div class="eyebrow">Mission 01</div><h1 class="title">The Impossible Choice</h1><div class="panel">
+ <p class="subtitle">Surely you aren't planning to spend your birthday at work?</p>
+ <div class="runaway-wrap" id="runaway-area"><button class="choice runaway" id="work" onmouseenter="dodge()" ontouchstart="dodge()" onclick="workChoice()">I'll spend my birthday at work.</button><button class="choice" onclick="chooseDayOff()">I'll take the day off!</button></div>
+ <div class="message" id="m1-message"></div><div id="m1-next" class="hidden"><button class="btn" onclick="complete(1,'m2')">Continue to Mission 02</button></div>
+ </div></div></section>
+
+<section class="screen garden" id="m2"><div class="content"><div class="eyebrow">Mission 02</div><h1 class="title">The Birthday Challenge</h1><p class="subtitle">Every hero deserves a day of celebration. But first, we need to know your plans.</p>
+ <div class="panel"><div class="counter" id="qcount">QUESTION 01 / 03</div><h2 id="question" class="title" style="font-size:25px">How do you intend to spend your birthday?</h2><div class="choices" id="answers"></div><div class="message" id="answer-message"></div><button class="btn hidden" id="next-question" onclick="nextQuestion()">Continue</button></div>
+</div></section>
+
+<section class="screen garden" id="m3"><div class="content"><div class="eyebrow">Mission 03</div><h1 class="title">Hidden Treasures</h1><p class="subtitle">Some treasures cannot be bought. Find out what's waiting for you.</p><div class="counter" id="treasure-count">TREASURES DISCOVERED: 0 / 6</div><div class="grid" id="treasures"></div><button class="btn hidden" id="m3-next" onclick="complete(3,'m4')">Enter the Legend Archive</button></div></section>
+
+<section class="screen temple" id="m4"><div class="content"><div class="eyebrow">Mission 04</div><h1 class="title">Memories Unlocked</h1><p class="subtitle">Within this ancient temple, fragments of a story have been waiting to be found.</p><div class="counter" id="archive-count">ARCHIVE: 0 / 5 COLLECTED</div><div class="grid" id="archive"></div><button class="btn hidden" id="m4-next" onclick="complete(4,'m5')">Begin the Final Mission</button></div></section>
+
+<section class="screen landscape" id="m5"><div class="content"><div class="eyebrow">Mission 05 · Final challenge</div><h1 class="title">The Final Shot</h1><p class="subtitle">Every great adventure deserves one final challenge.<br>Take aim. You've come this far. Don't miss!</p><div class="panel"><div class="target-area" id="target-area"><div class="target" id="target">❤️</div><div class="arrow" id="arrow">➶</div></div><p class="note">Move the slider to aim, then release your arrow.</p><div class="range-wrap"><input type="range" id="aim" min="0" max="100" value="50"><div class="note">AIM: <span id="aim-value">50</span>%</div></div><button class="btn" id="shoot" onclick="shoot()">Release arrow</button><div class="message" id="shot-message"></div><div id="claim-wrap" class="hidden"><div class="eyebrow">Target hit · Mission completed</div><p class="subtitle">The final challenge is complete. Your birthday reward awaits.</p><button class="btn" onclick="claim()">Claim your reward</button></div></div></div></section>
+
+<section class="screen landscape" id="reward"><div class="content"><div class="eyebrow">Quest complete · The final reward</div><div class="celebrate">🏆</div><h1 class="title">You Have Completed Your Quest!</h1><p class="subtitle">Every great adventure deserves a special reward.</p><button class="treasure" style="font-size:55px" onclick="openReward()">🎁<br><span style="font:12px Cinzel">OPEN YOUR REWARD</span></button><div id="reward-message" class="hidden"><h2 class="title">Happy Birthday, My Sweet Love!</h2><div style="font-size:45px">🎂 ✨ 🎉</div><p class="subtitle">A little celebration for the hero of this story.</p><button class="btn" onclick="go('letter')">Read your letter</button></div></div></section>
+
+<section class="screen" id="letter" style="background:linear-gradient(145deg,#4a382c,#1b1a17)"><div class="content"><div class="letter"><h2>A LETTER FOR MY BABYYY</h2><p>To the birthday hero,</p><div class="editable" contenteditable="true" id="letter-text">Write your personal birthday message here. Click this text to edit it before sharing the website.</div><p>With lots of love,</p></div><br><button class="btn" onclick="restart()">Play again</button></div></section>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><div class="eyebrow" style="color:#8d6836">A discovered memory</div><h3 id="modal-title"></h3><p id="modal-text"></p><button class="btn" onclick="closeModal()">Return to the quest</button></div></div>
+
+<script>
+const treasureData=[
+["THE DAILY CALL","Even after a long, exhausting day at work, you still make time to call me. I love that I'm part of your everyday routine.","☎️"],
+["THE MAN OF THE HOUSE","The way you take responsibility for things at home and handle everything like a strong, dependable man. 💪🏼","🏡"],
+["THE SLIGHTLY TIPSY YOU","When you're just a tiny bit (okay, maybe a little more) tipsy and unbearably cute.","🍶"],
+["MY FAVOURITE COMEBACK","When I offer to help you carry something heavy and you say, 'I can carry this and you.' 🤭","🧳"],
+["THE RAINY-DAY MEMORY","I will NEVER forget the day you waited in the rain to meet me.","🌧️"],
+["THE TRUST FUND","When you told me I could ask you for anything, I jokingly asked for your credit card details and OTP. Instead of laughing it off or making an excuse, you told me that I could have them anytime I wanted.","📜"]
+];
+const archiveData=[
+["THE BEGINNING","When I unknowingly 'ignored' you at Family Court, I had absolutely no idea how much you would mean to me in the weeks that followed.","🗺️"],
+["THE CHAOS","When you 'broke up' with me on a video call. THE AUDACITY?!","🎭"],
+["THE TREASURES","One of my favourite days with you when we watched (almost) a movie.","🍿"],
+["FUTURE QUESTS","Long bike rides, good food, movies, matcha and maybe a little travelling.","🧭"],
+["THE MYSTERY SCROLL","You made one thing clear from the very beginning: I would never have to do anything I wasn't comfortable with. We've come a long way since then, but one thing that has never changed is how you make sure I still know that I can always say ‘No’.","📜"]
+];
+let completed=0, dodges=0, questionIndex=0, treasureOpened=new Set(), archiveOpened=new Set(), shotDone=false;
+const questions=[
+{q:"How do you intend to spend your birthday?",a:["Go on an adventure.","Eat something delicious.","Play video games all day.","Spend time with friends and family.","Pretend it's just another ordinary day."],r:["A quest worthy of a legend.","An excellent strategy. Food is always a good idea.","The controller awaits its hero.","A day well spent with your favourite people.","Incorrect. The birthday rules say you must be celebrated."]},
+{q:"Choose your birthday superpower.",a:["Teleport anywhere.","Unlimited delicious food.","Pause time for a whole day.","Instantly finish every task."],r:["Fast travel unlocked.","A legendary choice.","A whole day with no rush. Beautiful.","The dream of every responsible hero."]},
+{q:"What should every great adventure include?",a:["A scenic ride.","A very good meal.","A little chaos.","All of the above."],r:["The wind is calling.","A wise hero knows the importance of snacks.","Every legend needs a plot twist.","Correct. You understand the assignment."]}
+];
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});updateHud()}
+function updateHud(){document.getElementById('bar').style.width=(completed/5*100)+'%';document.getElementById('mission-label').textContent=completed>=5?'QUEST COMPLETE':'MISSION: '+String(completed+1).padStart(2,'0')+' / 05';document.getElementById('status').textContent=completed>=5?'QUEST COMPLETED':'QUEST STATUS: ACTIVE'}
+function complete(n,next){completed=Math.max(completed,n);updateHud();go(next)}
+function dodge(){if(dodges>=5)return;dodges++;const b=document.getElementById('work'),area=document.getElementById('runaway-area');const maxX=Math.max(0,area.clientWidth-b.offsetWidth),maxY=55;b.style.position='absolute';b.style.left=Math.random()*maxX+'px';b.style.top=Math.random()*maxY+'px';if(dodges===5){document.getElementById('m1-message').textContent='Seriously? It’s your BIRTHDAY. Even the game doesn’t approve of this decision.';b.style.position='relative';b.style.left='auto';b.style.top='auto';b.onmouseenter=null;b.ontouchstart=null}}
+function workChoice(){if(dodges<5){dodge();return}document.getElementById('m1-message').textContent='The game has officially given up trying to stop you. 😭';document.getElementById('m1-next').classList.remove('hidden');}
+function chooseDayOff(){document.getElementById('m1-message').textContent='CORRECT ANSWER. THE HERO HAS MADE A WISE DECISION. ✨';document.getElementById('m1-next').classList.remove('hidden');document.getElementById('work').disabled=true}
+function renderQuestion(){const q=questions[questionIndex];document.getElementById('qcount').textContent='QUESTION '+(questionIndex+1)+' / '+questions.length;document.getElementById('question').textContent=q.q;document.getElementById('answer-message').textContent='';document.getElementById('next-question').classList.add('hidden');const box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=a;b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.disabled=true);document.getElementById('answer-message').textContent=q.r[i];document.getElementById('next-question').classList.remove('hidden')};box.appendChild(b)})}
+function nextQuestion(){questionIndex++;if(questionIndex<questions.length)renderQuestion();else complete(2,'m3')}
+function showMemory(title,text){document.getElementById('modal-title').textContent=title;document.getElementById('modal-text').textContent=text;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function renderTreasures(){const box=document.getElementById('treasures');box.innerHTML='';treasureData.forEach((d,i)=>{let b=document.createElement('button');b.className='treasure'+(treasureOpened.has(i)?' opened':'');b.innerHTML='<span class="emoji">'+d[2]+'</span>'+d[0];b.disabled=treasureOpened.has(i);b.onclick=()=>{treasureOpened.add(i);renderTreasures();showMemory(d[0],d[1]);document.getElementById('treasure-count').textContent='TREASURES DISCOVERED: '+treasureOpened.size+' / 6';if(treasureOpened.size===6)document.getElementById('m3-next').classList.remove('hidden')};box.appendChild(b)})}
+function renderArchive(){const box=document.getElementById('archive');box.innerHTML='';archiveData.forEach((d,i)=>{let b=document.createElement('button');b.className='treasure archive-item'+(i===4?' mystery':'')+(archiveOpened.has(i)?' opened':'');b.innerHTML='<span class="emoji">'+d[2]+'</span>'+d[0];b.disabled=archiveOpened.has(i);b.onclick=()=>{archiveOpened.add(i);renderArchive();showMemory(d[0],d[1]);document.getElementById('archive-count').textContent='ARCHIVE: '+archiveOpened.size+' / 5 COLLECTED';if(archiveOpened.size===5)document.getElementById('m4-next').classList.remove('hidden')};box.appendChild(b)})}
+document.getElementById('aim').addEventListener('input',e=>document.getElementById('aim-value').textContent=e.target.value);
+function shoot(){if(shotDone)return;const aim=+document.getElementById('aim').value,arrow=document.getElementById('arrow'),target=document.getElementById('target');arrow.classList.remove('hit');void arrow.offsetWidth;document.getElementById('shot-message').textContent='';if(aim>=43&&aim<=57){arrow.classList.add('hit');target.classList.add('hit');shotDone=true;document.getElementById('shot-message').textContent='TARGET HIT!';document.getElementById('claim-wrap').classList.remove('hidden');document.getElementById('shoot').disabled=true}else{arrow.style.left=(12+aim*.62)+'%';arrow.style.top=(68-(aim*.35))+'%';document.getElementById('shot-message').textContent='A near miss! Adjust your aim and try again.'}}
+function claim(){completed=5;updateHud();go('reward')}
+function openReward(){document.getElementById('reward-message').classList.remove('hidden');document.querySelector('#reward .treasure').classList.add('hidden');confetti()}
+function confetti(){const p=document.getElementById('petals');for(let i=0;i<28;i++){let e=document.createElement('span');e.className='petal';e.textContent=['✿','❀','✧'][i%3];e.style.left=Math.random()*100+'%';e.style.animationDuration=(5+Math.random()*7)+'s';e.style.animationDelay=Math.random()*2+'s';p.appendChild(e)}}
+function restart(){completed=0;dodges=0;questionIndex=0;treasureOpened.clear();archiveOpened.clear();shotDone=false;document.getElementById('work').style.cssText='';document.getElementById('work').disabled=false;document.getElementById('work').onmouseenter=dodge;document.getElementById('work').ontouchstart=dodge;document.getElementById('m1-message').textContent='';document.getElementById('m1-next').classList.add('hidden');document.getElementById('aim').value=50;document.getElementById('aim-value').textContent='50';document.getElementById('arrow').classList.remove('hit');document.getElementById('arrow').style.cssText='';document.getElementById('target').classList.remove('hit');document.getElementById('shot-message').textContent='';document.getElementById('shoot').disabled=false;document.getElementById('claim-wrap').classList.add('hidden');document.getElementById('reward-message').classList.add('hidden');document.querySelector('#reward .treasure').classList.remove('hidden');document.getElementById('petals').innerHTML='';document.getElementById('letter-text').textContent='Write your personal birthday message here. Click this text to edit it before sharing the website.';renderQuestion();renderTreasures();renderArchive();go('opening')}
+
+document.querySelectorAll('.screen').forEach((screen)=>{
+  const scenery=document.createElement('div');
+  scenery.className='japan-scenery';
+  scenery.setAttribute('aria-hidden','true');
+  scenery.innerHTML='<div class="sun"></div><div class="mountain"></div><div class="ridge back"></div><div class="ridge"></div><div class="pagoda"><i></i></div>';
+  screen.prepend(scenery);
+
+  const hero=document.createElement('div');
+  hero.className='samurai-hero';
+  hero.setAttribute('aria-hidden','true');
+  hero.innerHTML='<img src="assets/samurai-character.jpg" alt="Samurai with a visible face, long hair and a traditional topknot">';
+  screen.append(hero);
+});
+
+renderQuestion();renderTreasures();renderArchive();updateHud();
+</script>
+</body>
+</html>
